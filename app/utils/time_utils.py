@@ -26,6 +26,8 @@ def parse_iso_timestamp(value: object, field_name: str = "occurred_at") -> datet
         raise ValueError(f"{field_name} must be a valid ISO-8601 timestamp.")
 
     raw = value.strip()
+    if raw.endswith(("Z", "z")):
+        raw = raw[:-1] + "+00:00"
     if "T" not in raw and "t" not in raw and " " not in raw:
         raise ValueError(
             f"{field_name} must include a time and timezone, for example 2026-12-21T10:30:00+05:30."

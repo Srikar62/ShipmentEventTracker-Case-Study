@@ -5,7 +5,7 @@ A small FastAPI + SQLite HTTP service (JSON + CSV) that tracks freight trip even
 ## Run Locally in Under 5 Minutes
 
 ### Prerequisites
-- Python 3.11+ (tested on Python 3.15.2)
+- Python 3.10+ (tested on Python 3.10.0)
 
 ### 1. Create & Activate Virtual Environment
 
