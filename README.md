@@ -57,26 +57,6 @@ Interactive Swagger UI is available at `http://127.0.0.1:8000/docs`.
 | `GET` | `/catalogue` | List all catalogue events |
 | `PUT` | `/catalogue/{code}` | Edit `{name?, active?}` (fixed-sequence deactivation returns `409`) |
 
-### Quick `curl` Walkthrough
-
-```bash
-# 1. Create a trip
-curl -s -X POST http://127.0.0.1:8000/trips \
-  -H "Content-Type: application/json" \
-  -d '{"origin":"Bengaluru","destination":"Hyderabad"}'
-
-# 2. Record the first event
-curl -s -X POST http://127.0.0.1:8000/trips/1/events \
-  -H "Content-Type: application/json" \
-  -H "X-Recorded-By: dispatcher.a" \
-  -d '{"event_code":"demand_entry_recorded","occurred_at":"2026-12-21T10:00:00+05:30","request_id":"r-1001"}'
-
-# 3. Check next expected event
-curl -s http://127.0.0.1:8000/trips/1/next-event
-
-# 4. Download IST CSV timeline
-curl -s http://127.0.0.1:8000/trips/1/timeline.csv
-```
 
 ## Running Tests
 
